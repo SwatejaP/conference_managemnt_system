@@ -1,0 +1,28 @@
+﻿backend-1  | Starting Server in Role: MONOLITH
+backend-1  | Server is running on port 5000
+backend-1  | prisma:warn Prisma failed to detect the libssl/openssl version to use, and may not work as expected. Defaulting to "openssl-1.1.x".
+backend-1  | Please manually install OpenSSL and try installing Prisma again.
+backend-1  | Unhandled Rejection: PrismaClientInitializationError: Unable to require(`/app/node_modules/.prisma/client/libquery_engine-linux-musl.so.node`).
+backend-1  | The Prisma engines do not seem to be compatible with your system. Please refer to the documentation about Prisma's system requirements: https://pris.ly/d/system-requirements
+backend-1  | 
+backend-1  | Details: Error loading shared library libssl.so.1.1: No such file or directory (needed by /app/node_modules/.prisma/client/libquery_engine-linux-musl.so.node)
+backend-1  |     at Object.loadLibrary (/app/node_modules/@prisma/client/runtime/library.js:112:10153)
+backend-1  |     at async Pt.loadEngine (/app/node_modules/@prisma/client/runtime/library.js:113:448)
+backend-1  |     at async Pt.instantiateLibrary (/app/node_modules/@prisma/client/runtime/library.js:112:12593) {
+backend-1  |   clientVersion: '5.10.0',
+backend-1  |   errorCode: undefined
+backend-1  | }
+backend-1  | prisma:error 
+backend-1  | Invalid `prisma.user.findUnique()` invocation in
+backend-1  | /app/src/routes/auth.js:16:48
+backend-1  | 
+backend-1  |   13     return res.status(400).json({ error: 'Missing fields' });
+backend-1  |   14 }
+backend-1  |   15 
+backend-1  | ΓåÆ 16 const existingUser = await prisma.user.findUnique(
+backend-1  | Unable to require(`/app/node_modules/.prisma/client/libquery_engine-linux-musl.so.node`).
+backend-1  | The Prisma engines do not seem to be compatible with your system. Please refer to the documentation about Prisma's system requirements: https://pris.ly/d/system-requirements
+backend-1  | 
+backend-1  | Details: Error loading shared library libssl.so.1.1: No such file or directory (needed by /app/node_modules/.prisma/client/libquery_engine-linux-musl.so.node)
+backend-1  | (node:1) PromiseRejectionHandledWarning: Promise rejection was handled asynchronously (rejection id: 3)
+backend-1  | (Use `node --trace-warnings ...` to show where the warning was created)

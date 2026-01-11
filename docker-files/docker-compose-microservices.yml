@@ -1,0 +1,70 @@
+services:
+  mongo:
+    image: mongo:latest
+    container_name: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - "mongo_data:/data/db"
+
+  auth-service:
+    build:
+      context: ../backend
+      dockerfile: ../microservices/micro-docker/auth.Dockerfile
+    environment:
+      - DATABASE_URL=mongodb+srv://swatejapatil1_db_user:swateja@cluster0.flzlbdq.mongodb.net/conference-app?retryWrites=true&w=majority&appName=Cluster0
+      - JWT_SECRET=supersecret123
+      - MICROSERVICE_ROLE=AUTH
+      - PORT=5000
+    depends_on:
+      - mongo
+
+  rooms-service:
+    build:
+      context: ../backend
+      dockerfile: ../microservices/micro-docker/rooms.Dockerfile
+    environment:
+      - DATABASE_URL=mongodb+srv://swatejapatil1_db_user:swateja@cluster0.flzlbdq.mongodb.net/conference-app?retryWrites=true&w=majority&appName=Cluster0
+      - JWT_SECRET=supersecret123
+      - MICROSERVICE_ROLE=ROOMS
+      - PORT=5000
+    depends_on:
+      - mongo
+
+  bookings-service:
+    build:
+      context: ../backend
+      dockerfile: ../microservices/micro-docker/bookings.Dockerfile
+    environment:
+      - DATABASE_URL=mongodb+srv://swatejapatil1_db_user:swateja@cluster0.flzlbdq.mongodb.net/conference-app?retryWrites=true&w=majority&appName=Cluster0
+      - JWT_SECRET=supersecret123
+      - MICROSERVICE_ROLE=BOOKINGS
+      - PORT=5000
+    depends_on:
+      - mongo
+
+  frontend-service:
+    build:
+      context: ../frontend
+      dockerfile: ../microservices/micro-docker/frontend.Dockerfile
+    expose:
+      - "80"
+    depends_on:
+      - gateway-service
+
+  gateway-service:
+    build:
+      context: ../
+      dockerfile: ./microservices/micro-docker/gateway.Dockerfile
+    ports:
+      - "80:80"
+    volumes:
+      - ./gateway.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - auth-service
+      - rooms-service
+      - bookings-service
+      - frontend-service
+
+volumes:
+  mongo_data:

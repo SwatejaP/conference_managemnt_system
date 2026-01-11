@@ -1,0 +1,2 @@
+﻿backend-1  | Starting Server in Role: MONOLITH
+backend-1  | Server is running on port 5000

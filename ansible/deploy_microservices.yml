@@ -1,0 +1,109 @@
+---
+- name: Deploy Microservices Application with Compression
+  hosts: appservers
+  become: yes
+  vars:
+    project_root: /opt/conference-app
+    local_archive_name: deployment_bundle.tar.gz
+    project_source_path: ".."
+
+  tasks:
+    # ---------------------------------------------------------
+    # 1. Local Pre-Processing (Runs on Controller/WSL)
+    # ---------------------------------------------------------
+    - name: Compress project files locally (excluding node_modules)
+      command: >
+        tar -czf {{ local_archive_name }} 
+        --exclude='node_modules' 
+        --exclude='.git' 
+        --exclude='.next' 
+        --exclude='dist' 
+        --exclude='coverage' 
+        -C {{ project_source_path }} 
+        backend frontend microservices .env
+      delegate_to: localhost
+      become: no
+      register: tar_output
+      changed_when: tar_output.rc == 0
+
+    # ---------------------------------------------------------
+    # 2. Server Setup & Transfer
+    # ---------------------------------------------------------
+    - name: Cleanup conflicting Docker packages
+      apt:
+        name:
+          - containerd.io
+          - docker-ce
+          - docker-ce-cli
+          - docker-compose-plugin
+        state: absent
+        purge: yes
+
+    - name: Install Docker and dependencies (standard Ubuntu packages)
+      apt:
+        name:
+          - docker.io
+          - docker-compose-v2
+          - unzip
+          - tar
+        state: present
+        update_cache: yes
+
+    - name: Ensure 'cc' user is in docker group
+      user:
+        name: cc
+        groups: docker
+        append: yes
+
+    - name: Ensure port 80 is free (stop native web servers)
+      service:
+        name: "{{ item }}"
+        state: stopped
+        enabled: no
+      loop:
+        - apache2
+        - nginx
+      ignore_errors: yes
+
+    - name: Ensure project root directory exists
+      file:
+        path: "{{ project_root }}"
+        state: directory
+        mode: '0755'
+        owner: cc
+        group: cc
+
+    - name: Copy compressed archive to server
+      copy:
+        src: "{{ local_archive_name }}"
+        dest: "{{ project_root }}/{{ local_archive_name }}"
+        owner: cc
+
+    - name: Uncompress archive on server
+      unarchive:
+        src: "{{ project_root }}/{{ local_archive_name }}"
+        dest: "{{ project_root }}"
+        remote_src: yes
+        owner: cc
+
+    # ---------------------------------------------------------
+    # 3. Deployment
+    # ---------------------------------------------------------
+    - name: Tear down existing services
+      command: docker compose down
+      args:
+        chdir: "{{ project_root }}/microservices/micro-docker"
+      ignore_errors: yes
+
+    - name: Build and Start Containers
+      command: docker compose up --build -d
+      args:
+        chdir: "{{ project_root }}/microservices/micro-docker"
+
+    # ---------------------------------------------------------
+    # 4. Cleanup
+    # ---------------------------------------------------------
+    - name: Remove remove archive
+      file:
+        path: "{{ project_root }}/{{ local_archive_name }}"
+        state: absent

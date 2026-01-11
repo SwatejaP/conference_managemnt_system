@@ -1,0 +1,14 @@
+[webservers]
+192.168.200.136 ansible_user=cc ansible_password=cc
+
+[appservers]
+192.168.200.136 ansible_user=cc ansible_password=cc
+
+[dbservers]
+192.168.200.136 ansible_user=cc ansible_password=cc
+
+[all:vars]
+node_env=production
+app_root=/var/www/conference-app
+ansible_ssh_common_args='-o StrictHostKeyChecking=no'
+ansible_become_password=cc

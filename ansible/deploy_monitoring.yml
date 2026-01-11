@@ -1,0 +1,47 @@
+---
+- name: Deploy Monitoring Stack
+  hosts: all
+  become: yes
+  tasks:
+    - name: Create Monitoring Directory
+      file:
+        path: /opt/monitoring
+        state: directory
+        mode: '0755'
+
+    - name: Create Prometheus Config
+      copy:
+        dest: /opt/monitoring/prometheus.yml
+        content: |
+          global:
+            scrape_interval: 15s
+          scrape_configs:
+            - job_name: 'prometheus'
+              static_configs:
+                - targets: ['localhost:9090']
+            # Add other targets here as needed, assuming they are reachable from the container
+            # - job_name: 'app'
+            #   static_configs:
+            #     - targets: ['host.docker.internal:5000'] 
+
+    - name: Run Prometheus Container
+      docker_container:
+        name: prometheus
+        image: prom/prometheus:latest
+        state: started
+        restart_policy: always
+        ports:
+          - "9090:9090"
+        volumes:
+          - /opt/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+
+    - name: Run Grafana Container
+      docker_container:
+        name: grafana
+        image: grafana/grafana:latest
+        state: started
+        restart_policy: always
+        ports:
+          - "3000:3000"
+        env:
+          GF_SECURITY_ADMIN_PASSWORD: "admin"

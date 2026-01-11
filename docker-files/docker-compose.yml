@@ -1,0 +1,84 @@
+services:
+  backend:
+    build:
+      context: ../backend
+      dockerfile: ../docker-files/backend.Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      # If using local mongo container:
+      # - DATABASE_URL=mongodb://mongo:27017/conference_db
+      # If keeping your .env usage, ensure it's passed or mounted.
+      # For now, we assume standard container networking:
+      - DATABASE_URL=mongodb+srv://swatejapatil1_db_user:swateja@cluster0.flzlbdq.mongodb.net/conference-app?retryWrites=true&w=majority&appName=Cluster0
+      - JWT_SECRET=supersecret123
+      - PORT=5000
+    depends_on:
+      - mongo
+    networks:
+      - app-network
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: ../docker-files/frontend.Dockerfile
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+  mongo:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - app-network
+
+  prometheus:
+    build:
+      context: .
+      dockerfile: prometheus.Dockerfile
+    ports:
+      - "9090:9090"
+    networks:
+      - app-network
+
+  grafana:
+    build:
+      context: .
+      dockerfile: grafana.Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    networks:
+      - app-network
+
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: node-exporter
+    restart: unless-stopped
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+    command:
+      - '--path.procfs=/host/proc'
+      - '--path.rootfs=/rootfs'
+      - '--path.sysfs=/host/sys'
+      - '--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($$|/)'
+    ports:
+      - "9100:9100"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  mongo-data:

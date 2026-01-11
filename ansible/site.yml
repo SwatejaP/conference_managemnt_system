@@ -1,0 +1,4 @@
+---
+- import_playbook: install_dependencies.yml
+- import_playbook: deploy_backend.yml
+- import_playbook: deploy_frontend.yml

@@ -1,0 +1,41 @@
+---
+- name: Deploy Backend
+  hosts: appservers
+  become: yes
+  vars:
+    backend_dir: "{{ app_root }}/backend"
+  tasks:
+    - name: Create Backend Directory
+      file:
+        path: "{{ backend_dir }}"
+        state: directory
+        mode: '0755'
+        recurse: yes
+
+    - name: Copy Backend Files
+      copy:
+        src: ../backend/
+        dest: "{{ backend_dir }}/"
+        mode: '0644'
+        directory_mode: '0755'
+        # Note: In production you should use synchronize or git module and exclude node_modules
+
+    - name: Install Backend Dependencies
+      command: npm install
+      args:
+        chdir: "{{ backend_dir }}"
+
+    - name: Generate Prisma Client
+      command: npx prisma generate
+      args:
+        chdir: "{{ backend_dir }}"
+
+    - name: Start Backend with PM2
+      command: pm2 start server.js --name conference-backend --update-env
+      args:
+        chdir: "{{ backend_dir }}"
+      environment:
+        DATABASE_URL: "mongodb+srv://swatejapatil1_db_user:swateja@cluster0.flzlbdq.mongodb.net/conference-app?retryWrites=true&w=majority&appName=Cluster0"
+        PORT: "5000"
+        JWT_SECRET: "supersecret123"
+        MICROSERVICE_ROLE: "" # Monolith mode by default

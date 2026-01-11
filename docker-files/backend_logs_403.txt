@@ -1,0 +1,20 @@
+﻿backend-1  | Starting Server in Role: MONOLITH
+backend-1  | Server is running on port 5000
+backend-1  | prisma:query db.Booking.aggregate([ { $match: { $expr: { $and: [ { $and: [ { $and: [ { $eq: [ "$_id", { $literal: ObjectId("696329b4cf8dd8705025ba84"), }, ], }, { $ne: [ "$_id", "$$REMOVE", ], }, ], }, ], }, { }, ], }, }, }, { $project: { _id: 1, userId: 1, roomId: 1, startTime: 1, endTime: 1, status: 1, purpose: 1, attendees: 1, rejectionReason: 1, confirmationTime: 1, }, }, ])
+backend-1  | Confirm failed: Unauthorized {
+backend-1  |   bookingUserId: '69632981cf8dd8705025ba83',
+backend-1  |   reqUserId: '69632a03cf8dd8705025ba85'
+backend-1  | }
+backend-1  | prisma:query db.Booking.aggregate([ { $match: { $expr: { $and: [ { $and: [ { $and: [ { $eq: [ "$_id", { $literal: ObjectId("696329b4cf8dd8705025ba84"), }, ], }, { $ne: [ "$_id", "$$REMOVE", ], }, ], }, ], }, { }, ], }, }, }, { $project: { _id: 1, userId: 1, roomId: 1, startTime: 1, endTime: 1, status: 1, purpose: 1, attendees: 1, rejectionReason: 1, confirmationTime: 1, }, }, ])
+backend-1  | Confirm failed: Unauthorized {
+backend-1  |   bookingUserId: '69632981cf8dd8705025ba83',
+backend-1  |   reqUserId: '69632a03cf8dd8705025ba85'
+backend-1  | }
+backend-1  | prisma:query db.Booking.aggregate([ { $match: { $expr: { }, }, }, { $sort: { startTime: 1, }, }, { $project: { _id: 1, userId: 1, roomId: 1, startTime: 1, endTime: 1, status: 1, purpose: 1, attendees: 1, rejectionReason: 1, confirmationTime: 1, }, }, ])
+backend-1  | prisma:query db.Room.aggregate([ { $match: { $expr: { $and: [ { $in: [ "$_id", [ { $literal: ObjectId("696294e542614b797669d7e2"), }, { $literal: ObjectId("696294d242614b797669d7e1"), }, ], ], }, { $ne: [ "$_id", "$$REMOVE", ], }, ], }, }, }, { $project: { _id: 1, name: 1, capacity: 1, facilities: 1, location: 1, }, }, ])
+backend-1  | prisma:query db.User.aggregate([ { $match: { $expr: { $and: [ { $in: [ "$_id", [ { $literal: ObjectId("6962939142614b797669d7df"), }, { $literal: ObjectId("69632981cf8dd8705025ba83"), }, ], ], }, { $ne: [ "$_id", "$$REMOVE", ], }, ], }, }, }, { $project: { _id: 1, email: 1, }, }, ])
+backend-1  | prisma:query db.Booking.aggregate([ { $match: { $expr: { $and: [ { $and: [ { $and: [ { $eq: [ "$_id", { $literal: ObjectId("696329b4cf8dd8705025ba84"), }, ], }, { $ne: [ "$_id", "$$REMOVE", ], }, ], }, ], }, { }, ], }, }, }, { $project: { _id: 1, userId: 1, roomId: 1, startTime: 1, endTime: 1, status: 1, purpose: 1, attendees: 1, rejectionReason: 1, confirmationTime: 1, }, }, ])
+backend-1  | Confirm failed: Unauthorized {
+backend-1  |   bookingUserId: '69632981cf8dd8705025ba83',
+backend-1  |   reqUserId: '69632a03cf8dd8705025ba85'
+backend-1  | }

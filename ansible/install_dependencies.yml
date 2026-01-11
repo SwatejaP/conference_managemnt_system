@@ -1,0 +1,40 @@
+---
+- name: Install System Dependencies
+  hosts: all
+  become: yes
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+      when: ansible_os_family == "Debian"
+
+    - name: Install Node.js Dependencies
+      apt:
+        name: 
+          - nodejs
+          - npm
+        state: present
+      when: ansible_os_family == "Debian"
+
+    - name: Install MongoDB
+      apt:
+        name: mongodb
+        state: present
+      when: ansible_os_family == "Debian"
+
+    - name: Start MongoDB
+      service:
+        name: mongodb
+        state: started
+        enabled: yes
+
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+      when: ansible_os_family == "Debian"
+
+    - name: Install PM2 Global
+      npm:
+        name: pm2
+        global: yes

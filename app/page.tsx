@@ -1,66 +1,45 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from 'next/link';
+import styles from './page.module.css';
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className={styles.container}>
+
+      {/* Hero Section */}
+      <div className={styles.heroSection}>
+        <div className={styles.enterprisePill}>
+          New: Enterprise Scheduling
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <h1 className={styles.heroTitle}>
+          Simplifying Workspace <span className={styles.highlight}>Management</span>
+        </h1>
+        <p className={styles.heroSubtitle}>
+          The professional solution for modern teams. Book rooms, manage schedules, and optimize your office resources with ease.
+        </p>
+        <div className={styles.heroActions}>
+          <Link href="/login" className="btn-primary">
+            Get Started
+          </Link>
+          <Link href="/register" className="btn-secondary">
+            Create Account
+          </Link>
         </div>
-      </main>
+      </div>
+
+      {/* Features Grid */}
+      <div className={styles.featuresGrid}>
+        {[
+          { title: 'Instant Booking', desc: 'Secure meeting spaces in seconds with our real-time availability engine.' },
+          { title: 'Conflict Resolution', desc: 'Automated scheduling prevents double-bookings and resource clashes.' },
+          { title: 'Team Management', desc: 'Admin controls to manage roles, permissions, and access levels.' }
+        ].map((feature, i) => (
+          <div key={i} className={styles.featureCard}>
+            <h3>{feature.title}</h3>
+            <p>{feature.desc}</p>
+          </div>
+        ))}
+      </div>
+
     </div>
   );
 }

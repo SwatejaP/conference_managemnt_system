@@ -1,0 +1,18 @@
+﻿backend-1  | Starting Server in Role: MONOLITH
+backend-1  | /app/node_modules/router/index.js:392
+backend-1  |       throw new TypeError('argument handler must be a function')
+backend-1  |       ^
+backend-1  | 
+backend-1  | TypeError: argument handler must be a function
+backend-1  |     at Function.use (/app/node_modules/router/index.js:392:13)
+backend-1  |     at Function.<anonymous> (/app/node_modules/express/lib/application.js:222:21)
+backend-1  |     at Array.forEach (<anonymous>)
+backend-1  |     at Function.use (/app/node_modules/express/lib/application.js:219:7)
+backend-1  |     at Object.<anonymous> (/app/server.js:38:9)
+backend-1  |     at Module._compile (node:internal/modules/cjs/loader:1521:14)
+backend-1  |     at Module._extensions..js (node:internal/modules/cjs/loader:1623:10)
+backend-1  |     at Module.load (node:internal/modules/cjs/loader:1266:32)
+backend-1  |     at Module._load (node:internal/modules/cjs/loader:1091:12)
+backend-1  |     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:164:12)
+backend-1  | 
+backend-1  | Node.js v20.19.6

@@ -1,0 +1,50 @@
+---
+- name: Deploy Frontend
+  hosts: webservers
+  become: yes
+  vars:
+    frontend_src: "../frontend"
+    frontend_dest: "{{ app_root }}/frontend"
+    nginx_root: "/var/www/html"
+  tasks:
+    - name: Create Frontend Directory
+      file:
+        path: "{{ frontend_dest }}"
+        state: directory
+        recurse: yes
+
+    - name: Copy Frontend Config Files
+      copy:
+        src: "{{ frontend_src }}/"
+        dest: "{{ frontend_dest }}/"
+    
+    - name: Install Frontend Dependencies
+      command: npm install
+      args:
+        chdir: "{{ frontend_dest }}"
+
+    - name: Build Frontend
+      command: npm run build
+      args:
+        chdir: "{{ frontend_dest }}"
+
+    - name: Deploy to Nginx Web Root
+      copy:
+        src: "{{ frontend_dest }}/dist/"
+        dest: "{{ nginx_root }}/"
+        remote_src: yes
+    
+    - name: Configure Nginx React Router Fallback
+      blockinfile:
+        path: /etc/nginx/sites-available/default
+        block: |
+          location / {
+              try_files $uri $uri/ /index.html;
+          }
+      notify: Restart Nginx
+
+  handlers:
+    - name: Restart Nginx
+      service:
+        name: nginx
+        state: restarted
